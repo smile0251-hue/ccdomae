@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>판매점 재고 찾기</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<h2>📱 판매점 재고 조회</h2>
+
+<div class="filter-box">
+  <select id="branchSelect">
+    <option value="">지점 선택</option>
+  </select>
+
+  <select id="makerSelect">
+    <option value="">제조사 전체</option>
+  </select>
+
+  <select id="modelSelect">
+    <option value="">모델 전체</option>
+  </select>
+
+  <select id="colorSelect">
+    <option value="">색상 전체</option>
+  </select>
+
+  <input type="date" id="baseDate">
+</div>
+
+<div class="button-area">
+  <input type="file" id="excelFile" accept=".xlsx">
+  <button onclick="search()">검색</button>
+  <button onclick="resetAll()">초기화</button>
+</div>
+
+<h3 id="dateLabel"></h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>판매점명</th>
+      <th>제조사</th>
+      <th>모델명</th>
+      <th>색깔</th>
+      <th>수량</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<h3>📊 판매점별 수량 합계</h3>
+<table>
+  <thead>
+    <tr>
+      <th>판매점명</th>
+      <th>총 수량</th>
+    </tr>
+  </thead>
+  <tbody id="sumBody"></tbody>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>
